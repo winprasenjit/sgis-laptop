@@ -43,7 +43,7 @@
 
 /* ---------- RESET ---------- */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:hidden;width:100%}
 body{
     font-family:var(--font);
     color:var(--text);
@@ -51,6 +51,7 @@ body{
     background-attachment: fixed;
     line-height:1.7;
     overflow-x:hidden;
+    width:100%;
     position: relative;
 }
 a{text-decoration:none;color:inherit}
@@ -67,6 +68,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
     pointer-events: none;
     z-index: 0;
     will-change: transform;
+    max-width: 100vw;
 }
 .glow-1 {
     width: 500px;
@@ -126,7 +128,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 }
 
 /* ---------- UTILITIES ---------- */
-.container{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+.container{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:2;box-sizing:border-box}
 .section-header{text-align:center;max-width:640px;margin:0 auto 56px}
 .section-header h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin-bottom:12px;color:var(--text)}
 .section-header p{font-size:1.05rem;color:var(--text-light)}
@@ -140,7 +142,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 }
 
 /* ---------- BUTTONS ---------- */
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:var(--radius-sm);font-weight:600;font-size:.95rem;transition:var(--transition);cursor:pointer;position:relative;overflow:hidden;z-index:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:var(--radius-sm);font-weight:600;font-size:.95rem;transition:var(--transition);cursor:pointer;position:relative;overflow:hidden;z-index:1;max-width:100%;box-sizing:border-box}
 .btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.25),transparent);opacity:0;transition:var(--transition);z-index:-1}
 .btn:hover::before{opacity:1}
 .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 6px 20px var(--primary-glow)}
@@ -197,7 +199,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .hero-badge{display:inline-block;background:linear-gradient(135deg,#fff3c4,#fef3c7);color:#b45309;padding:8px 18px;border-radius:999px;font-size:.85rem;font-weight:700;margin-bottom:20px;animation:fadeInUp .6s ease;box-shadow:0 4px 12px rgba(245,158,11,0.15)}
 .hero-content h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;line-height:1.15;margin-bottom:20px;animation:fadeInUp .6s ease .1s both}
 .hero-desc{font-size:1.1rem;color:var(--text-light);max-width:520px;margin-bottom:32px;animation:fadeInUp .6s ease .2s both}
-.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:40px;animation:fadeInUp .6s ease .3s both}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:40px;animation:fadeInUp .6s ease .3s both;max-width:100%}
 .hero-trust{display:flex;gap:24px;flex-wrap:wrap;animation:fadeInUp .6s ease .4s both}
 .trust-item{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--text-light);background:rgba(255,255,255,0.7);padding:6px 14px;border-radius:999px;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.8)}
 .trust-item i{color:var(--primary);font-size:1rem}
@@ -234,7 +236,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 /* ================================================
    BRANDS MARQUEE
    ================================================ */
-.brands-section{padding:40px 0;background:rgba(255,255,255,0.65);backdrop-filter:blur(12px);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.brands-section{padding:40px 0;background:rgba(255,255,255,0.65);backdrop-filter:blur(12px);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden}
 .brands-title{text-align:center;font-size:.85rem;color:var(--text-light);text-transform:uppercase;letter-spacing:2px;margin-bottom:24px;font-weight:600}
 .brands-track{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
 .brands-slide{display:flex;gap:48px;animation:marquee 20s linear infinite;width:max-content}
@@ -340,10 +342,10 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 /* ================================================
    PROMO BANNER
    ================================================ */
-.promo-banner-section{padding:40px 0;position:relative;z-index:2}
-.promo-banner-card{position:relative;border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-xl);min-height:220px;display:flex;align-items:center;border:2px solid rgba(255,255,255,0.7)}
+.promo-banner-section{padding:40px 0;position:relative;z-index:2;overflow:hidden}
+.promo-banner-card{position:relative;border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-xl);min-height:220px;display:flex;align-items:center;border:2px solid rgba(255,255,255,0.7);max-width:100%;box-sizing:border-box}
 .promo-banner-img{position:absolute;inset:0;width:100%;height:120%;object-fit:cover;will-change:transform}
-.promo-banner-overlay{position:relative;z-index:2;width:100%;background:linear-gradient(90deg,rgba(15,23,42,0.88) 0%,rgba(15,23,42,0.65) 60%,rgba(15,23,42,0.3) 100%);padding:40px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;color:#fff}
+.promo-banner-overlay{position:relative;z-index:2;width:100%;background:linear-gradient(90deg,rgba(15,23,42,0.88) 0%,rgba(15,23,42,0.65) 60%,rgba(15,23,42,0.3) 100%);padding:40px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;color:#fff;box-sizing:border-box}
 .promo-text h3{font-size:1.6rem;font-weight:800;margin-bottom:8px;color:#fff}
 .promo-text p{font-size:1rem;color:rgba(255,255,255,0.9);max-width:600px}
 
@@ -387,7 +389,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
     overflow: hidden;
 }
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.contact-info{background:var(--glass-bg);backdrop-filter:blur(16px);padding:40px;border-radius:var(--radius-xl);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+.contact-info{background:var(--glass-bg);backdrop-filter:blur(16px);padding:40px;border-radius:var(--radius-xl);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);max-width:100%;box-sizing:border-box}
 .contact-info h2{font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:800;margin-bottom:12px}
 .contact-info>p{color:var(--text-light);margin-bottom:32px}
 .contact-details{display:flex;flex-direction:column;gap:24px;margin-bottom:36px}
@@ -396,15 +398,15 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .contact-item strong{display:block;font-size:.95rem;margin-bottom:4px}
 .contact-item span,.contact-item a{font-size:.9rem;color:var(--text-light)}
 .contact-item a:hover{color:var(--primary)}
-.contact-cta-buttons{display:flex;gap:16px;flex-wrap:wrap}
-.contact-map{border-radius:var(--radius-xl);overflow:hidden;min-height:420px;box-shadow:var(--shadow-xl);border:3px solid rgba(255,255,255,0.85)}
+.contact-cta-buttons{display:flex;gap:16px;flex-wrap:wrap;max-width:100%;box-sizing:border-box}
+.contact-map{border-radius:var(--radius-xl);overflow:hidden;min-height:420px;box-shadow:var(--shadow-xl);border:3px solid rgba(255,255,255,0.85);max-width:100%;box-sizing:border-box}
 .contact-map iframe{width:100%;height:100%;min-height:420px}
 
 
 /* ================================================
    FOOTER
    ================================================ */
-.footer{background:#0f172a;color:#94a3b8;padding:64px 0 0}
+.footer{background:#0f172a;color:#94a3b8;padding:64px 0 0;overflow:hidden}
 .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
 .footer-brand p{font-size:.9rem;margin-top:16px;line-height:1.7}
 .footer-brand .nav-logo{color:#fff}
@@ -433,7 +435,10 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
     position: fixed;
     bottom: 0;
     left: 0;
+    right: 0;
     width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
     z-index: 999;
     background: #ffffff;
     box-shadow: 0 -4px 16px rgba(0,0,0,0.12);
@@ -443,17 +448,22 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 }
 .mobile-bar-btn {
     flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 12px;
+    padding: 12px 8px;
     border-radius: var(--radius-sm);
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     color: #ffffff;
     text-decoration: none;
     text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 .mobile-bar-btn.call-btn {
     background: var(--primary);
@@ -496,6 +506,12 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 }
 
 @media(max-width:768px){
+    .container {
+        padding: 0 16px;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
     /* Sticky mobile action bar display */
     .mobile-sticky-bar {
         display: flex;
@@ -581,6 +597,18 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
     .hero-desc {
         font-size: 0.98rem;
     }
+    .hero-actions, .contact-cta-buttons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .hero-actions .btn, .contact-cta-buttons .btn, .btn-lg {
+        width: 100%;
+        max-width: 100%;
+        justify-content: center;
+        box-sizing: border-box;
+    }
     .floating-card {
         display: none;
     }
@@ -601,6 +629,9 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
     }
 
     /* Contact Section Mobile */
+    .contact-info {
+        padding: 24px 16px;
+    }
     .contact-map {
         min-height: 300px;
     }
@@ -622,14 +653,6 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
     .hero-content h1 {
         font-size: 1.8rem;
     }
-    .hero-actions {
-        flex-direction: column;
-        width: 100%;
-    }
-    .hero-actions .btn {
-        width: 100%;
-        justify-content: center;
-    }
     .hero-trust {
         flex-direction: column;
         gap: 10px;
@@ -637,14 +660,6 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
     .about-stats {
         grid-template-columns: 1fr;
         gap: 12px;
-    }
-    .contact-cta-buttons {
-        flex-direction: column;
-        width: 100%;
-    }
-    .btn-lg {
-        width: 100%;
-        justify-content: center;
     }
     .promo-banner-card {
         min-height: auto;
@@ -656,4 +671,5 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
         font-size: 1.25rem;
     }
 }
+
 
